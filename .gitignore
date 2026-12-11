@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+tmp/
+docs/paper-extracted.txt
+docs/apple-*.md

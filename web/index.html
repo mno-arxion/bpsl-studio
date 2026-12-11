@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BPSL Studio</title>
+<link rel="stylesheet" href="studio.css">
+<script src="studio.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to workspace</a>
+<header><div class="brand"><span aria-hidden="true">↳</span> BPSL Studio</div>
+<nav aria-label="Workspace"><button data-view="process" aria-pressed="true">Process checker</button><button data-view="lab" aria-pressed="false">Automata lab</button></nav>
+<label class="solid"><input type="checkbox" id="solid"> Reduce transparency</label></header>
+<main id="main" tabindex="-1">
+<section id="process">
+<div class="intro"><div><h1>Process checker</h1><p>Define a workflow and replay its event log.</p></div>
+<label>Example <select id="examples"><option>Loading examples…</option></select></label></div>
+<div class="editors">
+<section class="card"><h2><label for="source">Process specification</label></h2><textarea id="source" spellcheck="false"></textarea><div class="actions"><button data-op="compile">Compile</button><button data-op="minimize">Minimize DFA</button><button data-op="pda">Trace PDA</button></div></section>
+<section class="card"><h2><label for="log">Event log</label></h2><textarea id="log" spellcheck="false"></textarea><div class="actions"><label>Format <select id="format"><option value="text">Text</option><option value="csv">CSV</option><option value="json">JSON</option></select></label><button class="primary" data-op="check">Check conformance</button></div></section>
+</div>
+</section>
+<section id="lab" hidden>
+<div class="intro"><div><h1>Automata lab</h1><p>Inspect transformations, machine traces, and evaluation data.</p></div></div>
+<div class="editors">
+<section class="card"><h2>Regular languages</h2><label>Regular expression <input id="pattern" value="(a|b)*abb"></label><label>Input word <input id="word" value="aabb"></label><div class="actions"><button class="primary" data-op="regex">Build automata</button><button data-op="reduction">Reduce DFA membership</button></div></section>
+<section class="card"><h2>Computation</h2><label>Machine events <input id="events" value="approve purchase pay complete"></label><label>Step limit <input id="steps" type="number" min="1" max="10000" value="10000"></label><div class="actions"><button data-op="tm">Run Turing machine</button><button data-op="grammar">Transform grammar</button></div></section>
+<section class="card"><h2>3-SAT to CLIQUE</h2><label>Clauses as signed integers <input id="clauses" value="[[1,2,3],[-1,2,3]]"></label><div class="actions"><button data-op="sat">Construct graph</button></div></section>
+<section class="card"><h2>Performance</h2><p>Measure replay, compilation, and subset construction locally.</p><button data-op="benchmark">Run benchmark</button></section>
+</div></section>
+<section class="card results" aria-labelledby="result-title"><div class="result-head"><h2 id="result-title">Results</h2><button id="download" hidden>Export JSON</button></div><p id="status" role="status" aria-live="polite">Run a check or choose a lab operation.</p><div id="results"></div></section>
+</main>
+</body>
+</html>
